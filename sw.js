@@ -1,5 +1,5 @@
 /* Stránka se bere ze sítě (nová verze hned), bez signálu z paměti. Ostatní soubory z paměti. */
-const V = 'sari-c411706aa9', OCR = 'sari-ocr-1';
+const V = 'sari-5725076769', OCR = 'sari-ocr-1';
 const SHELL = ['./', 'manifest.webmanifest', 'ikona-180.png', 'ikona-192.png', 'pismo.woff2', 'pismo-ext.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

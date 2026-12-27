@@ -133,6 +133,7 @@ small.lo{font-size:12px;letter-spacing:-.06em}.oth button{background:var(--card)
 .pv{display:block;max-height:260px;max-width:100%;border-radius:18px;margin:auto}
 @media(max-width:350px){.step small{font-size:11px;letter-spacing:-.04em}.ses em:not(.dt){display:none}.ses .item{gap:10px}}
 @media(prefers-reduced-motion:reduce){button,a.b{transition:none}}
+.sun .note .row button,.sun .pick button{background:#fff;color:#4a0d26}.sun .note .row button:first-child,.sun .pick button[aria-pressed=true]{background:#8c1239;color:#fff}.sun .s,.sun .om{color:#571530}.sun .brand{color:#5a0a25}.hin .qu{color:#6b0c2c}
 </style></head><body>
 <main id="app"></main>
 <nav id="nav" aria-label="Hlavní"><div><button data-go="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Plán</button><button data-go="cviky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10"/></svg>Cviky</button><button data-go="jidlo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-3-3-8-1-8 4 0 5 4 9 6 9 1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9 0-5-5-7-8-4zM12 8c0-3 1-4 3-5"/></svg>Jídlo</button><button data-go="historie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-9M22 20V4"/></svg>Pokrok</button></div></nav>
@@ -586,7 +587,7 @@ const h=self.claude?.hot;h?.snapshot?.(()=>({cur,view,ex,from,fw}));
 const start=d=>{if(d?.view&&V[d.view]){cur=cur||okCur(d.cur);view=d.view;ex=d.ex;from=d.from;fw=d.fw}render();requestAnimationFrame(frame);sync();loadPh();if(!d?.view)hello()};
 h?.ready?h.ready(start):start(h?.data);
 /* Provoz bez signálu a tichá aktualizace. Rozdělaný trénink ani zápis nikdy nepřeruší. */
-const VER='c411706aa9';let chk=Date.now();
+const VER='5725076769';let chk=Date.now();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(inst)navigator.storage?.persist?.().catch(()=>{});
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||Date.now()-chk<6e5)return;chk=Date.now();try{const v=await(await fetch('verze.json',{cache:'no-store'})).json();if(v.v!==VER&&view!=='run'&&view!=='zapis'&&!mv)location.reload()}catch{}});
